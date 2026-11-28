@@ -154,7 +154,14 @@ trained on three windows, each scored on the same 62,924 rows from 2023. Paired 
 3. The 2014–2022 row (6.643) is exactly the tuning-grid winner from Nov 19, so the run reproduces.
 4. Training on 2020–2022 is about 10× faster for almost the same accuracy.
 
+### Nov 26 - Leaf Median (experiment C)
+**Setup:** The tuned tree (`max_depth=None, min_samples_leaf=100`, seed 42), trained on 2014–2022
+(683,475 rows). Only the leaf values change: the splits stay the same. `tree.apply(X_train)` gives each
+training row's leaf id, and the median of the targets in each leaf becomes that leaf's prediction.
+Scored on the same 62,924 rows from 2023. Paired bootstrap (1,000 resamples, seed 42) for
+MAE(median tree) − MAE(mean tree)
 
+We expect MAE to go down 
 
 ### More observation
 The global mean is the weakest baseline, with MAE 8.55. It only exists to show one point: for MAE, the median is the better constant to guess. That's why the median beats the mean (8.28 vs 8.55). So it is not included in the main table.
