@@ -6,6 +6,7 @@ from src.data.split import get_split
 from src.evaluate import evaluate, mae
 import time
 import yaml
+import pandas as pd
 
 
 def make_decision_tree(seed, **params):
@@ -16,6 +17,23 @@ def make_decision_tree(seed, **params):
             ("model", DecisionTreeRegressor(random_state=seed, **params)),
         ]
     )
+
+
+def leaf_median_predict(model, X_train, y_train, X_new):
+    """
+    Predict with the fitted tree, but use each leaf's training median instead of its mean.
+    Medians come from the training rows only, so no information from X_new is used.
+    Keep the same tree's questions, but change the answer each leaf gives
+    """
+    preprocess = model.named_steps["preprocess"]
+    tree = model.named_steps["model"]
+
+    train_leaf = tree.apply(preprocess.transform(X_train))
+    new_leaf = tree.apply(preprocess.transform(X_new))
+
+    leaf_median = y_train.groupby(train_leaf).median()
+
+    return pd.Series(new_leaf).map(leaf_median).to_numpy()
 
 
 if __name__ == "__main__":

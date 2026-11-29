@@ -1,0 +1,3 @@
+version,train_mae,val_mae,mae_ci_low,mae_ci_high,val_rmse,rmse_ci_low,rmse_ci_high,diff_vs_mean,diff_ci_low,diff_ci_high
+leaf = mean,5.5777,6.6434,6.54,6.745,14.2169,13.8933,14.5494,,,
+leaf = median,5.1257,6.6135,6.495,6.7221,15.3975,15.026,15.7702,-0.0299,-0.0634,0.005
