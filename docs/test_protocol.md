@@ -32,6 +32,9 @@ Primary MAE, secondary RMSE. 95% bootstrap intervals,
 | Route × hour median | 7.0 – 7.6 | 17.4 – 18.6 |
 | Linear Regression | 7.5 – 8.2 | 14.2 – 15.2 |
 | Decision Tree | 6.5 – 7.1 | 13.8 – 14.9 |
+| Decision Tree, leaf = median | 6.6 - 7.2 | 15.4 - 16.6 | 
+
+See experiment log for Decision Tree, leaf = median
 
 ### Reasoning
 1. No model had been trained on 2023 when it was scored, so the 2023
