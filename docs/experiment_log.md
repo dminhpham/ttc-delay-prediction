@@ -140,7 +140,7 @@ trained on three windows, each scored on the same 62,924 rows from 2023. Paired 
 
 | Training years | Rows | Training MAE | Validation MAE (95% CI) | Validation RMSE | Δ MAE vs 2014–22 (95% CI) | Fit time |
 |---|---|---|---|---|---|---|
-| 2014–2022 | 683,475 | 5.58 | **6.64** (6.54–6.75) | 14.22 | - | 16.8s |
+| 2014–2022 | 683,475 | 5.58 | **6.64** (6.54–6.74) | 14.22 | - | 16.8s |
 | 2018–2022 | 321,959 | 5.99 | 6.70 (6.59–6.79) | 14.16 | +0.05 (+0.02 to +0.08) | 4.7s |
 | 2020–2022 | 163,476 | 5.74 | 6.70 (6.59–6.79) | **13.96** | +0.05 (+0.01 to +0.09) | 1.7s |
 
@@ -154,8 +154,8 @@ trained on three windows, each scored on the same 62,924 rows from 2023. Paired 
 3. The 2014–2022 row (6.643) is exactly the tuning-grid winner from Nov 19, so the run reproduces.
 4. Training on 2020–2022 is about 10× faster for almost the same accuracy.
 
-### Nov 26 - Leaf Median (experiment C)
-The tree is trained with squared error, so each leaf predicts the mean. We score with
+### Nov 28 - Leaf Median (experiment C, ablation)
+**Question:** The tree is trained with squared error, so each leaf predicts the mean. We score with
 MAE, and the median is the value that minimises absolute error. Does a median at each leaf lower
 validation MAE?
 
@@ -165,17 +165,60 @@ training row's leaf id, and the median of the targets in each leaf becomes that 
 Scored on the same 62,924 rows from 2023. Paired bootstrap (1,000 resamples, seed 42) for
 MAE(median tree) − MAE(mean tree)
 
-**Prediction** We expect MAE to go down 
+**Prediction** We expect MAE to go down.
 
-**Result**
-| Data | Training MAE | Validation MAE (95% CI) | Validation RMSE |
+**Result:** `results/leaf_median.csv`; runs 8 and 9 in `results/experiment_log.csv`.
+
+| Leaf value | Training MAE | Validation MAE (95% CI) | Validation RMSE |
 |---|---|---|---|
-| leaf = mean |  5.58 | **6.64** (6.54–6.75) | 14.22 | 
-| leaf = median |  5.99 | 6.70 (6.59–6.79) | 14.16 |
+| mean | 5.58 | 6.64 (6.54–6.74) | **14.22** | 
+| median | 5.13 | **6.61** (6.50–6.72) | 15.40 |
+
+**What I noticed:**
+1. **MAE went down a little, as predicted** (6.64 → 6.61). 
+2. **RMSE went up a lot** (14.22 → 15.40). The median ignores how long the long delays are, so it misses
+   them by more. This is the MAE/RMSE trade-off again: mean is best for squared error, median for
+   absolute error.
 
 
-Results in `results/leaf_median.csv`; 2 rows in
-`results/experiment_log.csv` (run 8 and 9)
+### Nov 29 - Test run on 2024 (single use)
+**Setup:** `python run_test.py`, run once at 17:05. Settings frozen in `docs/test_protocol.md`
+(merged at commit `847e80c`, 16:47). Every model refit on 2014–2023 (746,399 rows), scored on
+2024 (63,283 rows). Results in `results/test_table.csv` and `results/test_paired_diffs.csv`;
+runs 10–14 in `results/experiment_log.csv`.
+
+Note: `run_test.py` was committed after the run (`5a49669`, 17:24), so the CSV rows show the
+commit before it (`b48946f`). No settings were changed after the run.
+
+**Result:**
+
+| Model | Test MAE (95% CI) | Test RMSE | Expected MAE (protocol) |
+|---|---|---|---|
+| Global median | 8.76 (8.63–8.89) | 19.55 | 8.3–8.9 |
+| Route × hour median | 7.42 (7.29–7.54) | 18.41 | 7.0–7.6 |
+| Linear Regression | 7.92 (7.82–8.01) | **14.91** | 7.5–8.2 |
+| Decision Tree (leaf = mean) | 6.84 (6.74–6.93) | 14.46 | 6.5–7.1 |
+| Decision Tree (leaf = median) | **6.81** (6.70–6.92) | 15.63 | 6.6–7.2 |
+
+Paired differences, tree (mean) minus each model:
+
+| Comparison | Δ MAE (95% CI) |
+|---|---|
+| tree − global median | −1.92 (−2.00 to −1.84) |
+| tree − route × hour median | −0.58 (−0.65 to −0.51) |
+| tree − Linear Regression | −1.08 (−1.11 to −1.04) |
+| tree − leaf-median tree | +0.02 (−0.01 to +0.06) |
+
+**What I noticed:**
+1. **Every model landed inside its expected range**, for MAE and RMSE.
+2. **The tree is the best model on 2024**, as on 2023. It beats every baseline and Linear Regression,
+   and none of those intervals include 0.
+3. **Mean vs median leaves is still a tie.** The interval includes 0, the same as on 2023.
+4. **Every model is about 0.2–0.5 min worse than on 2023.** We expected this: delays keep getting longer.
+
+**Decision:** These are the final numbers. 2024 is not used again.
 
 ### More observation
-The global mean is the weakest baseline, with MAE 8.55. It only exists to show one point: for MAE, the median is the better constant to guess. That's why the median beats the mean (8.28 vs 8.55). So it is not included in the main table.
+The global mean is the weakest baseline, with MAE 8.55 on 2023 (`results/baseline_table.csv`). It
+only exists to show one point: for MAE, the median is the better constant to guess. That's why the
+median beats the mean (8.28 vs 8.55). So it is not included in the main table.
