@@ -8,3 +8,8 @@ run_id,date,git_commit,experiment,model,params,train_years,n_train,train_mae,val
 7,2026-11-20T19:41:51,7a44f5e,main table,Decision Tree (tuned),"{'max_depth': None, 'min_samples_leaf': 100}",2014-2022,683475,,6.6434,6.54,6.745,14.2169,40.1,final comparison on validation 2023
 8,2026-11-28T15:13:33,200f3a4,C leaf median,"decision tree, leaf = mean","max_depth=None, min_samples_leaf=100",2014-2022,683475,5.5777,6.6434,6.54,6.745,14.2169,35.4,reference (sklearn default)
 9,2026-11-28T15:13:33,200f3a4,C leaf median,"decision tree, leaf = median","max_depth=None, min_samples_leaf=100",2014-2022,683475,5.1257,6.6135,6.495,6.7221,15.3975,35.4,"MAE(median) - MAE(mean) = -0.030 [-0.063, +0.005] (paired bootstrap)"
+10,2026-11-29T17:05:38,b48946f,test run (single use),Global median,default,2014-2023,746399,,8.761,8.6318,8.8893,19.5452,0.0,TEST 2024 (scores in val_* columns are test scores)
+11,2026-11-29T17:05:39,b48946f,test run (single use),Route x hour median,default,2014-2023,746399,,7.4161,7.2868,7.5431,18.4133,0.4,TEST 2024 (scores in val_* columns are test scores)
+12,2026-11-29T17:05:40,b48946f,test run (single use),Linear Regression,default,2014-2023,746399,,7.9173,7.8198,8.009,14.9093,2.3,TEST 2024 (scores in val_* columns are test scores)
+13,2026-11-29T17:05:41,b48946f,test run (single use),Decision Tree (tuned),"{'max_depth': None, 'min_samples_leaf': 100}",2014-2023,746399,,6.8388,6.7371,6.9286,14.4577,36.2,TEST 2024 (scores in val_* columns are test scores)
+14,2026-11-29T17:05:42,b48946f,test run (single use),"Decision Tree, leaf = median","{'max_depth': None, 'min_samples_leaf': 100}",2014-2023,746399,,6.8141,6.7016,6.9196,15.6251,36.2,TEST 2024 (scores in val_* columns are test scores)
