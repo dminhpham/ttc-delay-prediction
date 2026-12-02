@@ -12,6 +12,9 @@ split:
   testing_set:
     start: 2024
     end: 2024
+  final_training_set:   # test run only: frozen settings, refit on train + validation
+    start: 2014
+    end: 2023
 route:
   min: 1
   max: 999
