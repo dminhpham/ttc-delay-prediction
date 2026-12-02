@@ -1,0 +1,6 @@
+model,test_mae,mae_ci_low,mae_ci_high,test_rmse,rmse_ci_low,rmse_ci_high,fit_seconds
+Global median,8.761,8.6318,8.8893,19.5452,19.1288,19.9196,0.008
+Route x hour median,7.4161,7.2868,7.5431,18.4133,18.0032,18.7816,0.3678
+Linear Regression,7.9173,7.8198,8.009,14.9093,14.6188,15.2045,2.3333
+Decision Tree (tuned),6.8388,6.7371,6.9286,14.4577,14.1482,14.7745,36.2104
+"Decision Tree, leaf = median",6.8141,6.7016,6.9196,15.6251,15.257,15.9682,36.2104

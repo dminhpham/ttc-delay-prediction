@@ -1,0 +1,5 @@
+comparison,mae_diff,diff_ci_low,diff_ci_high
+tree - Global median,-1.9222,-2.0027,-1.842
+tree - Route x hour median,-0.5773,-0.6509,-0.505
+tree - Linear Regression,-1.0785,-1.1143,-1.0433
+"tree - Decision Tree, leaf = median",0.0248,-0.0103,0.0564
