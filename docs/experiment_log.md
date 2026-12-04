@@ -222,3 +222,17 @@ Paired differences, tree (mean) minus each model:
 The global mean is the weakest baseline, with MAE 8.55 on 2023 (`results/baseline_table.csv`). It
 only exists to show one point: for MAE, the median is the better constant to guess. That's why the
 median beats the mean (8.28 vs 8.55). So it is not included in the main table.
+
+
+### Dec 4 - Disclosures and final decisions
+
+- **2024 data viewed before the test run.** `notebooks/testing_dataset_view.ipynb` computed summary statistics of the 2024 data, including the global median's MAE/RMSE,
+  before the single test run. No model setting was changed afterwards, but the expected range for
+  the global median in `docs/test_protocol.md` was written after this view.
+- **Test run code committed after the run.** The test ran on Nov 29 with
+  `run_test.py` not yet committed; it was committed later. The frozen settings are at tag
+  `v0.6-locked-setting`.
+- **Final model: the tuned (leaf-mean) tree, not the leaf-median tree.** The leaf-median tree was
+  0.03 better on 2023 and 0.02 better on 2024, but both 95% intervals include zero (a tie), its
+  RMSE is worse, and the protocol tested it alongside the tree, not as a replacement. Picking it
+  because it is lower on 2024 would be choosing on the test set.
